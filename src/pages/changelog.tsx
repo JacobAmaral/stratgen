@@ -104,13 +104,139 @@ export default function Changelog() {
                     <div className="max-w-4xl mx-auto space-y-8">
 
 
+                        {/* Version 1.4.1 */}
+                        <Card className="border-2 border-primary/20 shadow-lg">
+                            <CardHeader className="pb-4">
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-3">
+                                        <h2 className="text-2xl font-bold tracking-tight">Version 1.4.1</h2>
+                                        <Badge className="bg-primary text-primary-foreground">Latest</Badge>
+                                    </div>
+                                    <div className="text-sm text-muted-foreground">
+                                        Released: November 30, 2026
+                                    </div>
+                                </div>
+                            </CardHeader>
+
+                            <CardContent className="space-y-6">
+                                <div>
+                                    <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
+                                        <ZapIcon className="h-5 w-5 text-primary" />
+                                        New Features
+                                    </h3>
+                                    <ul className="space-y-3">
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>In-Process v2 Tensor Engine:</strong> Replaced external Lean launcher process spawning for Desktop UI Backtest, Walk-Forward, and Combined Portfolio runs with the new in-process v2 Tensor Engine, featuring full custom MiniSignal directional mirroring and expanded indicator support (ADX, Aroon, RVI, ForceIndex, ElderRay, CMO).
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Pyramiding Support (v2 Tensor Engine):</strong> Added multi-contract pyramiding support (up to 10 contracts) inside the v2 Tensor Engine.
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Open Interest Data &amp; Signals:</strong> Added optional 7th-column <code>OpenInterest</code> CSV ingestion (fully backward-compatible with 6-column files), configurable Open Interest entry/exit signals, live-safe NinjaTrader 8 <code>OpenInterestSeries</code> wrappers, and TradeStation/Python export support.
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>AI Workflow Profit &amp; Robustness Filters:</strong> Unified Min Ret/DD into a single AI Workflow setting and added a Min Net Profit $ filter enforced across backtest candidate screening, walk-forward OOS acceptance, and combined portfolio evaluation.
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Smarter Azores AI Copilot &amp; Parameter Inference:</strong> Added multi-clause entry intent parsing, automatic 4-slot parameter inference (P1–P4) for compound entry signals, and dual In-Sample (<code>_IS</code>) / Walk-Forward (<code>_WFO</code>) NinjaTrader 8 C# export from AI Copilot.
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Combined Portfolio (<code>Both*</code>) NinjaTrader Export:</strong> Enabled direct NinjaTrader 8 code export for combined Long + Short (<code>Both*</code>) portfolio rows, matching TradeStation and Python export capabilities.
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
+                                        <ZapIcon className="h-5 w-5 text-primary" />
+                                        Performance Improvements &amp; Optimizations
+                                    </h3>
+                                    <ul className="space-y-3">
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Binary Bar Tensor Cache &amp; AVX2 Vectorized Simulator:</strong> Added memory-mapped Structure-of-Arrays (<code>.sgbars</code> / <code>.sgbcache</code>) bar caching with O(log N) window slicing, global indicator memoization, zero-allocation timestamp parsing, and an AVX2 bitmask simulator with flat-bar skipping.
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Eliminated Redundant Parameter Sweeps:</strong> Preserved explicit <code>HasP1=false</code> / <code>HasP2=false</code> flags on custom MiniSignals so parameterless signals no longer run unnecessary sweep iterations.
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Simulation Fast Paths:</strong> Added flat-bar exit evaluation bypasses and Walk-Forward debug I/O bypasses to accelerate large batch runs.
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
+                                        <BugIcon className="h-5 w-5 text-orange-500" />
+                                        Bug Fixes &amp; Parity Improvements
+                                    </h3>
+                                    <ul className="space-y-3">
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>100% NinjaTrader 8 Trade-by-Trade Parity &amp; 1-to-1 CSV Sync:</strong> Aligned market order fills (next-bar Open clamped to [Low, High]), bar-close PT/SL/Trailing Stop evaluation, Keltner Channel calculations, TSF offsets, lagged OHLCV-to-indicator comparisons, and <code>BarsRequiredToTrade</code> gating. Uncapped OOS and canonical replay trade ledgers so per-window and aggregate OOS metrics match exported <code>_trades.csv</code> files 1-to-1.
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Walk-Forward &amp; Multi-Platform Export Fixes:</strong>
+                                                <ul className="mt-2 ml-4 space-y-1.5 list-disc">
+                                                    <li>Enforced intraday RTH session windows, same-day exit lockouts, <code>barsAgo</code> bounds guards, and hardened WFO boundary exits in NinjaTrader 8 exports; bypassed session close gates on daily bars and pre-cached COT indicators.</li>
+                                                    <li>Fixed TradeStation EasyLanguage walk-forward boundary exits, missing semicolons, and <code>.els</code> source export alongside <code>.eld</code>.</li>
+                                                    <li>Upgraded Python QuantConnect combined and walk-forward exports with rolling window indicators, position sizing, intra-trade tracking, periodic risk management, and Open Interest support; harmonized COT/COT4 aliases across exporters.</li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>AI Copilot Reliability Fixes:</strong>
+                                                <ul className="mt-2 ml-4 space-y-1.5 list-disc">
+                                                    <li>Fixed prompt parsing so currency values (e.g., $2000) are not misread as years and unrelated limits do not hijack Walk-Forward max-strategy counts.</li>
+                                                    <li>Fixed <code>Close &lt;= PriorDayLow</code> active long/short synthesis, single-span WFO date alignment, and USD (en-US) currency formatting in batch WFO summaries.</li>
+                                                    <li>Preserved already-registered custom MiniSignals without re-expanding them, routed PSAR, CCI, MFI, and Donchian to built-in catalog signals instead of custom MiniSignals, and fixed <code>CS0103</code> custom MiniSignal errors.</li>
+                                                    <li>Fixed failed walk-forward windows so they close cleanly instead of clearing open results grids.</li>
+                                                </ul>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </CardContent>
+                        </Card>
+
                         {/* Version 1.4 */}
                         <Card className="border-2 border-primary/20 shadow-lg">
                             <CardHeader className="pb-4">
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-3">
                                         <h2 className="text-2xl font-bold tracking-tight">Version 1.4</h2>
-                                        <Badge className="bg-primary text-primary-foreground">Latest</Badge>
                                     </div>
                                     <div className="text-sm text-muted-foreground">
                                         Released: October 29, 2026
