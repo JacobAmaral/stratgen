@@ -113,7 +113,7 @@ export default function Changelog() {
                                         <Badge className="bg-primary text-primary-foreground">Latest</Badge>
                                     </div>
                                     <div className="text-sm text-muted-foreground">
-                                        Released: November 30, 2026
+                                        Released: December 2026
                                     </div>
                                 </div>
                             </CardHeader>
@@ -122,9 +122,27 @@ export default function Changelog() {
                                 <div>
                                     <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
                                         <ZapIcon className="h-5 w-5 text-primary" />
-                                        New Features
+                                        New Features &amp; Capabilities
                                     </h3>
                                     <ul className="space-y-3">
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Azores Automatic Separate Long &amp; Short Walk-Forward Fallback:</strong> When a Both-side walk-forward returns zero passing strategies, the local StratGen Azores 1.0 engine now automatically retries Long-only and Short-only walk-forwards separately, stitches and audits the combined out-of-sample equity curve against your Ret/DD and Max Drawdown goals, saves the combined strategy to Portfolio, and exports clean combined <code>_LS_Combined_</code> strategy code (NinjaTrader 8, Python, and TradeStation).
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Multi-Clause Intent Parsing &amp; Parameter Inference in Azores 1.0:</strong> Upgraded <code>StrategyIntentParser</code> and <code>StrategyIntentGraph</code> to handle multi-clause entry prompts with fail-closed gating, automatic 4-slot parameter inference (P1–P4) for compound entry signals, dual In-Sample (<code>_IS</code>) / Walk-Forward (<code>_WFO</code>) NinjaTrader 8 C# export, preservation of already-registered custom MiniSignals, and respect for parameterless signals (<code>HasP1=false</code> / <code>HasP2=false</code>) to eliminate redundant parameter sweeps.
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Updated Intraday ES Strategy Quick Prompt:</strong> Refined the one-click Intraday ES Strategy Copilot chip for 1-minute ES Long/Short walk-forward discovery (ChoppinessIndex, VWAP, RSI, VROC with Low prices, 15:30 session close, 1095d IS / 365d OOS, Ret/DD &gt; 2, Max DD &lt; $25k).
+                                            </div>
+                                        </li>
                                         <li className="flex items-start gap-3">
                                             <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
                                             <div>
@@ -149,37 +167,43 @@ export default function Changelog() {
                                                 <strong>AI Workflow Profit &amp; Robustness Filters:</strong> Unified Min Ret/DD into a single AI Workflow setting and added a Min Net Profit $ filter enforced across backtest candidate screening, walk-forward OOS acceptance, and combined portfolio evaluation.
                                             </div>
                                         </li>
-                                        <li className="flex items-start gap-3">
-                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
-                                            <div>
-                                                <strong>Smarter Azores AI Copilot &amp; Parameter Inference:</strong> Added multi-clause entry intent parsing, automatic 4-slot parameter inference (P1–P4) for compound entry signals, and dual In-Sample (<code>_IS</code>) / Walk-Forward (<code>_WFO</code>) NinjaTrader 8 C# export from AI Copilot.
-                                            </div>
-                                        </li>
-                                        <li className="flex items-start gap-3">
-                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
-                                            <div>
-                                                <strong>Combined Portfolio (<code>Both*</code>) NinjaTrader Export:</strong> Enabled direct NinjaTrader 8 code export for combined Long + Short (<code>Both*</code>) portfolio rows, matching TradeStation and Python export capabilities.
-                                            </div>
-                                        </li>
                                     </ul>
                                 </div>
 
                                 <div>
                                     <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
                                         <ZapIcon className="h-5 w-5 text-primary" />
-                                        Performance Improvements &amp; Optimizations
+                                        Improvements &amp; Optimizations
                                     </h3>
                                     <ul className="space-y-3">
                                         <li className="flex items-start gap-3">
                                             <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
                                             <div>
-                                                <strong>Binary Bar Tensor Cache &amp; AVX2 Vectorized Simulator:</strong> Added memory-mapped Structure-of-Arrays (<code>.sgbars</code> / <code>.sgbcache</code>) bar caching with O(log N) window slicing, global indicator memoization, zero-allocation timestamp parsing, and an AVX2 bitmask simulator with flat-bar skipping.
+                                                <strong>Smart Signal Selection &amp; Minimum Trade Enforcement:</strong> Prioritized clean zero-parenthesis parameterized signals (<code>PrevRSI</code>/<code>RSI</code>, <code>PrevVROC</code>/<code>VROC</code>) to avoid exhausting the 10,000-combo in-sample cap, and enforced <code>BacktestMinTrades</code> across in-sample selection and walk-forward candidate ranking so ultra-low-trade outliers cannot crowd out real strategies in the top-10 WFO queue.
                                             </div>
                                         </li>
                                         <li className="flex items-start gap-3">
                                             <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
                                             <div>
-                                                <strong>Eliminated Redundant Parameter Sweeps:</strong> Preserved explicit <code>HasP1=false</code> / <code>HasP2=false</code> flags on custom MiniSignals so parameterless signals no longer run unnecessary sweep iterations.
+                                                <strong>ChartTensors Disk Cache In-Place Overwrite &amp; LRU Cap:</strong> Keyed <code>.sgbars</code> / <code>.sgchart</code> disk cache files by normalized path so data updates overwrite in place instead of accumulating orphaned cache files across restarts, with automatic background LRU pruning (4 GB cap, 14-day expiration, and <code>.tmp</code> cleanup).
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Portfolio <code>Both*</code> NinjaTrader 8 Code Export:</strong> Enabled direct NinjaTrader 8 C# code export for combined Long+Short (<code>Both*</code>) rows in the Portfolio tab—matching TradeStation and Python export—and ensured combined exports always write under the clean <code>_LS_Combined_</code> filename instead of a stale <code>_Short</code>/<code>_Long</code> suffix.
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>USD Currency Formatting in Batch WFO Summaries:</strong> Standardized OOS Net Profit formatting in Batch Walk-Forward summary tables to <code>en-US</code> USD currency.
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Binary Bar Tensor Cache &amp; AVX2 Vectorized Simulator:</strong> Added memory-mapped Structure-of-Arrays (<code>.sgbars</code> / <code>.sgbcache</code>) bar caching with O(log N) window slicing, global indicator memoization, zero-allocation timestamp parsing, and an AVX2 bitmask simulator with flat-bar skipping.
                                             </div>
                                         </li>
                                         <li className="flex items-start gap-3">
@@ -194,9 +218,27 @@ export default function Changelog() {
                                 <div>
                                     <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
                                         <BugIcon className="h-5 w-5 text-orange-500" />
-                                        Bug Fixes &amp; Parity Improvements
+                                        Bug Fixes &amp; Parity
                                     </h3>
                                     <ul className="space-y-3">
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Futures Tick Size Alignment in Tensor Engine:</strong> Fixed <code>ResolveTickSize</code> in <code>DesktopWalkForwardTensorEngine</code> where Silver (SI) was grouped with Gold (GC/MGC) at 0.10 (20× too large). Aligned SI/SIL (0.005), RB/HO (0.0001), RTY/M2K (0.10), FDAX (0.50), NKD (5.0), PL (0.10), PA (0.50), 6A/6C/6N/6S (0.00005), E7 (0.0001), and J7 (0.000001) with CME/Eurex contract specs.
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Copilot Prompt Parsing Hardening:</strong> Prevented currency amounts like $2000 from being misread as calendar years, fixed <code>TryExtractWalkForwardMaxStrategies</code> so phrases like &quot;max 2 conditions&quot; no longer override &quot;top 20 strategies&quot;, and added active Long/Short branch synthesis for <code>Close &lt;= PriorDayLow</code>.
+                                            </div>
+                                        </li>
+                                        <li className="flex items-start gap-3">
+                                            <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong>Cleaner Walk-Forward Window Management:</strong> Closed failed walk-forward windows instead of clearing open result grids, and snapshotted/staged Long WFO windows prior to Short backtest cache pruning during separate Long+Short fallback runs.
+                                            </div>
+                                        </li>
                                         <li className="flex items-start gap-3">
                                             <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
                                             <div>
@@ -217,13 +259,7 @@ export default function Changelog() {
                                         <li className="flex items-start gap-3">
                                             <CheckIcon className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
                                             <div>
-                                                <strong>AI Copilot Reliability Fixes:</strong>
-                                                <ul className="mt-2 ml-4 space-y-1.5 list-disc">
-                                                    <li>Fixed prompt parsing so currency values (e.g., $2000) are not misread as years and unrelated limits do not hijack Walk-Forward max-strategy counts.</li>
-                                                    <li>Fixed <code>Close &lt;= PriorDayLow</code> active long/short synthesis, single-span WFO date alignment, and USD (en-US) currency formatting in batch WFO summaries.</li>
-                                                    <li>Preserved already-registered custom MiniSignals without re-expanding them, routed PSAR, CCI, MFI, and Donchian to built-in catalog signals instead of custom MiniSignals, and fixed <code>CS0103</code> custom MiniSignal errors.</li>
-                                                    <li>Fixed failed walk-forward windows so they close cleanly instead of clearing open results grids.</li>
-                                                </ul>
+                                                <strong>Custom MiniSignal Routing &amp; Date Alignment Fixes:</strong> Routed PSAR, CCI, MFI, and Donchian to built-in catalog signals instead of custom MiniSignals, fixed <code>CS0103</code> custom MiniSignal errors, and aligned single-span WFO dates.
                                             </div>
                                         </li>
                                     </ul>
